@@ -1,0 +1,489 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5efe5">
+<title>Hey Maté | Coffee & Good Vibes in Babinda</title>
+<meta name="description" content="Welcome to Hey Maté, a coffee shop at 47 Munro Street, Babinda, Queensland. Get in touch or find us on the map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --cream:#f5efe5;
+  --paper:#fffdf8;
+  --coffee:#38251e;
+  --brown:#79513d;
+  --orange:#d97842;
+  --sage:#78866a;
+  --muted:#786f66;
+  --line:#e8ded0;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;
+  color:var(--coffee);
+  background:var(--paper);
+  line-height:1.65;
+}
+a{text-decoration:none;color:inherit}
+img{display:block;width:100%;object-fit:cover}
+button{font:inherit}
+.container{width:min(1160px,90%);margin:auto}
+.eyebrow{
+  text-transform:uppercase;letter-spacing:3px;
+  color:var(--orange);font-size:11px;font-weight:800;
+}
+h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.13}
+h2{font-size:clamp(34px,5vw,52px)}
+.section{padding:90px 0}
+.section-heading{max-width:650px;margin-bottom:38px}
+.section-heading h2{margin:12px 0}
+.section-heading p{color:var(--muted)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:9px;padding:14px 23px;border-radius:40px;
+  font-weight:800;font-size:13px;transition:.25s;
+}
+.btn-dark{background:var(--coffee);color:white}
+.btn-orange{background:var(--orange);color:white}
+.btn-outline{border:1px solid rgba(56,37,30,.3);color:var(--coffee)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 9px 22px #38251e20}
+.topbar{background:var(--coffee);color:#fff;padding:9px 0;font-size:12px}
+.topbar .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.topbar a{color:#f6c49e}
+header{
+  position:sticky;top:0;z-index:20;
+  background:#fffdf8ed;backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-mark{
+  width:43px;height:43px;border-radius:50%;
+  display:grid;place-items:center;background:var(--orange);
+  color:white;font-size:23px;
+}
+.brand-name{font-family:'Playfair Display',serif;font-size:23px;font-weight:700}
+.brand-name small{display:block;font:700 9px 'DM Sans';letter-spacing:3px;color:var(--sage);text-transform:uppercase}
+.nav-links{display:flex;align-items:center;gap:27px;font-size:13px;font-weight:700}
+.nav-links a:not(.btn):hover{color:var(--orange)}
+.menu-btn{display:none;border:0;background:none;font-size:26px;color:var(--coffee);cursor:pointer}
+.hero{background:var(--cream);padding:55px 0 65px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:55px}
+.hero-copy{padding:25px 0}
+.hero h1{font-size:clamp(48px,6.4vw,76px);margin:17px 0 20px;letter-spacing:-2px}
+.hero h1 em{color:var(--orange);font-style:normal}
+.hero-copy>p{max-width:470px;color:var(--muted);font-size:16px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero-note{display:flex;align-items:center;gap:10px;margin-top:30px;color:var(--muted);font-size:12px}
+.hero-note span{color:var(--sage);font-size:19px}
+.hero-visual{position:relative}
+.hero-visual img{height:520px;border-radius:48% 48% 18px 18px}
+.hero-sticker{
+  position:absolute;bottom:25px;left:-25px;
+  background:var(--paper);padding:18px 22px;border-radius:15px;
+  box-shadow:0 15px 35px #38251e20;
+  font-family:'Playfair Display',serif;font-size:20px;transform:rotate(-4deg);
+}
+.hero-sticker small{display:block;font:700 10px 'DM Sans';letter-spacing:2px;color:var(--orange);text-transform:uppercase}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+.intro-image{position:relative}
+.intro-image img{height:450px;border-radius:18px}
+.image-tag{
+  position:absolute;bottom:20px;right:-18px;background:var(--sage);
+  color:white;padding:14px 19px;border-radius:12px;font-size:12px;font-weight:700;
+}
+.intro-copy h2{margin:13px 0 20px}
+.intro-copy p{color:var(--muted);margin-bottom:16px}
+.intro-copy .btn{margin-top:12px}
+.features{background:var(--cream)}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feature{
+  background:var(--paper);padding:28px;border-radius:16px;
+  border:1px solid var(--line);transition:.25s;
+}
+.feature:hover{transform:translateY(-5px);box-shadow:0 14px 35px #38251e10}
+.feature-icon{
+  width:48px;height:48px;border-radius:14px;background:#f4e1d1;
+  display:grid;place-items:center;font-size:23px;margin-bottom:19px;
+}
+.feature h3{font-size:23px;margin-bottom:9px}
+.feature p{font-size:13px;color:var(--muted)}
+.gallery-grid{
+  display:grid;grid-template-columns:1.15fr .85fr .85fr;
+  grid-template-rows:220px 220px;gap:14px;
+}
+.gallery-grid img{height:100%;border-radius:14px;transition:.35s}
+.gallery-grid img:hover{transform:scale(1.015)}
+.gallery-grid .large{grid-row:span 2}
+.gallery-grid .wide{grid-column:span 2}
+.gallery-note{font-size:11px;color:var(--muted);margin-top:14px}
+.visit{background:var(--coffee);color:white}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.visit h2{margin:12px 0 18px}
+.visit p{color:#d4c6bb}
+.visit-details{margin:28px 0;display:grid;gap:17px}
+.visit-detail{display:flex;gap:14px;align-items:center}
+.visit-detail .symbol{
+  width:42px;height:42px;display:grid;place-items:center;
+  background:#ffffff15;border-radius:12px;font-size:19px;
+}
+.visit-detail strong{display:block;font-size:13px}
+.visit-detail small{color:#d4c6bb;font-size:12px}
+.visit .map{height:390px;border:0;border-radius:18px;width:100%}
+.social-link{color:#f4b68c;text-decoration:underline;text-underline-offset:4px}
+.promo{
+  margin:80px auto;background:#e9eee4;border-radius:25px;
+  padding:55px 50px;position:relative;overflow:hidden;
+}
+.promo:after{
+  content:"";position:absolute;width:250px;height:250px;border:1px solid #78866a40;
+  border-radius:50%;right:-60px;top:-95px;
+  box-shadow:0 0 0 25px #78866a0b,0 0 0 50px #78866a08;
+}
+.promo-inner{position:relative;z-index:1;max-width:760px}
+.promo h2{font-size:clamp(32px,4vw,47px);margin:12px 0}
+.promo p{color:#5f6b57}
+.promo-price{font-size:19px;font-weight:800;margin:20px 0 5px;color:var(--coffee)}
+.promo-price span{color:var(--orange)}
+.promo-benefits{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 27px}
+.promo-benefits span{font-size:11px;font-weight:700;background:#fffdf8;padding:8px 12px;border-radius:30px}
+.promo-actions{display:flex;gap:12px;flex-wrap:wrap}
+footer{background:#241813;color:#fff;padding:48px 0 22px}
+.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;padding-bottom:35px}
+footer .brand-name{color:white}
+footer p,footer a{color:#cbbeb4;font-size:13px}
+footer h3{font-size:19px;margin-bottom:15px}
+footer .footer-links{display:grid;gap:9px}
+.footer-bottom{border-top:1px solid #ffffff20;padding-top:22px;text-align:center;color:#b9aaa0;font-size:11px}
+.footer-bottom a{color:#f2b28a;text-decoration:underline}
+.floating-wa{
+  position:fixed;right:20px;bottom:20px;z-index:30;
+  background:#258b58;color:white;width:58px;height:58px;
+  border-radius:50%;display:grid;place-items:center;
+  font-size:26px;box-shadow:0 7px 22px #0003;
+}
+.popup{
+  position:fixed;inset:0;background:#170f0bd9;z-index:100;
+  display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.popup-card{
+  width:min(480px,100%);background:var(--paper);padding:35px;
+  border-radius:20px;text-align:center;box-shadow:0 25px 80px #0005;
+}
+.popup-logo{font-family:'Playfair Display',serif;font-size:28px;margin-bottom:12px}
+.popup-card h2{font-size:29px;margin:8px 0 13px}
+.popup-card p{font-size:13px;color:var(--muted);margin-bottom:15px}
+.popup-card .popup-contact{font-size:12px;color:var(--coffee);font-weight:700;margin:15px 0}
+.popup-card .btn{width:100%;margin-top:8px}
+@media(max-width:850px){
+  .nav-links{
+    display:none;position:absolute;top:76px;left:0;right:0;
+    background:var(--paper);padding:22px 5%;border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;gap:18px;
+  }
+  .nav-links.show{display:flex}
+  .menu-btn{display:block}
+  .hero-grid,.intro,.visit-grid{grid-template-columns:1fr;gap:35px}
+  .hero-visual{max-width:600px;margin:auto;width:100%}
+  .hero-visual img{height:430px}
+  .hero-sticker{left:8px}
+  .intro-image{order:2}
+  .feature-grid{grid-template-columns:1fr 1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:220px 180px 180px}
+  .gallery-grid .large{grid-row:span 2}
+  .gallery-grid .wide{grid-column:span 2}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .section{padding:65px 0}
+  .topbar .container{justify-content:center;text-align:center}
+  .hero{padding-top:35px}
+  .hero h1{font-size:49px}
+  .hero-visual img{height:350px}
+  .feature-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:180px 150px 150px;gap:9px}
+  .promo{padding:35px 23px;margin:55px auto}
+  .promo-actions .btn{width:100%}
+  .visit .map{height:300px}
+  .footer-grid{grid-template-columns:1fr}
+  .popup-card{padding:27px 22px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <span>A little coffee, a little sunshine, a lot of good vibes ☀️</span>
+    <a href="tel:+61419385942">Call Hey Maté · 0419 385 942</a>
+  </div>
+</div>
+
+<header>
+  <nav class="nav container">
+    <a class="brand" href="#home">
+      <span class="brand-mark">☕</span>
+      <span class="brand-name">Hey Maté<small>coffee & good vibes</small></span>
+    </a>
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle navigation">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#home" onclick="closeMenu()">Home</a>
+      <a href="#about" onclick="closeMenu()">Our Café</a>
+      <a href="#gallery" onclick="closeMenu()">Gallery</a>
+      <a href="#visit" onclick="closeMenu()">Find Us</a>
+      <a class="btn btn-dark" href="tel:+61419385942">Get in Touch</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow">A friendly little café in Babinda</div>
+      <h1>Good coffee.<br><em>Good company.</em><br>Hey Maté!</h1>
+      <p>Your neighbourhood coffee stop in the heart of Babinda. Drop by, take a moment for yourself and make room for a little everyday goodness.</p>
+      <div class="hero-actions">
+        <a class="btn btn-dark" href="#visit">Find Our Café ↗</a>
+        <a class="btn btn-outline" href="tel:+61419385942">Call Us</a>
+      </div>
+      <div class="hero-note"><span>✳</span> A warm welcome awaits in Babinda, Queensland.</div>
+    </div>
+    <div class="hero-visual">
+      <img
+        src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1100&q=85"
+        alt="Cosy coffee shop interior"
+        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1100&q=80'">
+      <div class="hero-sticker"><small>Your coffee moment</small>Starts right here ☕</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container intro">
+    <div class="intro-image">
+      <img
+        src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=85"
+        alt="Freshly prepared coffee on a café table"
+        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1000&q=80'">
+      <div class="image-tag">A moment to slow down ☀️</div>
+    </div>
+    <div class="intro-copy">
+      <div class="eyebrow">Hello from Hey Maté</div>
+      <h2>Your little pause in the day.</h2>
+      <p>Some days call for a quick coffee. Others call for a little time out. Whatever your day looks like, Hey Maté is a local coffee shop in Babinda where you can make space for a coffee break.</p>
+      <p>Find us at 47 Munro Street, Babinda. We would love to hear from you.</p>
+      <a class="btn btn-orange" href="https://www.facebook.com/p/Hey-Mat%C3%A9-Cafe-61551220772765/" target="_blank" rel="noopener">Connect on Facebook ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="section features">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">The Hey Maté feeling</div>
+      <h2>Make time for the good stuff.</h2>
+      <p>A simple coffee stop can make an ordinary day feel a little brighter.</p>
+    </div>
+    <div class="feature-grid">
+      <article class="feature">
+        <div class="feature-icon">☕</div>
+        <h3>Coffee moments</h3>
+        <p>Take a break from the rush and enjoy a little time for yourself.</p>
+      </article>
+      <article class="feature">
+        <div class="feature-icon">♡</div>
+        <h3>Local connection</h3>
+        <p>A neighbourhood coffee stop in the heart of Babinda.</p>
+      </article>
+      <article class="feature">
+        <div class="feature-icon">☀️</div>
+        <h3>Everyday goodness</h3>
+        <p>Catch up, recharge or simply enjoy a change of pace.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="gallery">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">A little visual inspiration</div>
+      <h2>Coffee, comfort & café vibes.</h2>
+      <p>A collection of coffee and café-inspired moments.</p>
+    </div>
+    <div class="gallery-grid">
+      <img class="large"
+        src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85"
+        alt="Coffee being prepared"
+        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80'">
+      <img
+        src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=700&q=85"
+        alt="Welcoming café atmosphere"
+        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=700&q=80'">
+      <img
+        src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=700&q=85"
+        alt="Coffee served in a cup"
+        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=700&q=80'">
+      <img
+        src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=700&q=85"
+        alt="Coffee beans and coffee making"
+        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=700&q=80'">
+      <img
+        src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=700&q=85"
+        alt="Relaxed café interior"
+        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=700&q=80'">
+    </div>
+    <p class="gallery-note">Gallery images are illustrative café and coffee photography, not verified photographs of Hey Maté.</p>
+  </div>
+</section>
+
+<section class="section visit" id="visit">
+  <div class="container visit-grid">
+    <div>
+      <div class="eyebrow">Come say hello</div>
+      <h2>Find your way to Hey Maté.</h2>
+      <p>Looking for a coffee stop in Babinda? You can find us on Munro Street.</p>
+      <div class="visit-details">
+        <div class="visit-detail">
+          <div class="symbol">📍</div>
+          <div><strong>Our location</strong><small>47 Munro St, Babinda QLD 4861, Australia</small></div>
+        </div>
+        <div class="visit-detail">
+          <div class="symbol">📞</div>
+          <div><strong>Give us a call</strong><small><a href="tel:+61419385942">0419 385 942</a></small></div>
+        </div>
+        <div class="visit-detail">
+          <div class="symbol">◎</div>
+          <div><strong>Follow along</strong><small><a class="social-link" href="https://www.facebook.com/p/Hey-Mat%C3%A9-Cafe-61551220772765/" target="_blank" rel="noopener">Hey Maté on Facebook ↗</a></small></div>
+        </div>
+      </div>
+      <a class="btn btn-orange" href="https://www.google.com/maps/place/Hey+Mat%C3%A9/@-17.3453925,145.9234244,420m/data=!3m1!1e3!4m6!3m5!1s0x6978eb51ba54155f:0x3f8b5d70f24de3b2!8m2!3d-17.3444171!4d145.9231125!16s%2Fg%2F11v6y934cv" target="_blank" rel="noopener">Get Directions ↗</a>
+    </div>
+    <div>
+      <iframe class="map"
+        src="https://www.google.com/maps?q=-17.3444171,145.9231125&output=embed"
+        loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"
+        title="Map showing Hey Maté in Babinda"></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="promo">
+    <div class="promo-inner">
+      <div class="eyebrow">Website design by Technizen Solutions</div>
+      <h2>LOVE THIS WEBSITE?</h2>
+      <h3 style="font-family:'DM Sans';font-size:18px;margin-bottom:13px">We Can Build A Similar Or Even Better Website For You.</h3>
+      <p>Give your business a professional online presence with a custom website and a domain like <strong>yourbusiness.com.au</strong>.</p>
+      <div class="promo-price">Single page website starting <span>A$299</span> for the first year.</div>
+      <p><strong>Renewal 60% OFF.</strong></p>
+      <div class="promo-benefits">
+        <span>✓ Your own domain</span>
+        <span>✓ Brand protection</span>
+        <span>✓ 24/7 online presence</span>
+        <span>✓ More enquiries</span>
+        <span>✓ Mobile-friendly design</span>
+        <span>✓ Better online visibility</span>
+        <span>✓ Booking & enquiry management</span>
+        <span>✓ Build customer confidence</span>
+      </div>
+      <div class="promo-actions">
+        <a class="btn btn-dark" href="https://wa.me/61342361236" target="_blank" rel="noopener">BUILD MY WEBSITE</a>
+        <a class="btn btn-orange" href="https://technizen.com.au/pay299" target="_blank" rel="noopener">Get this template</a>
+        <a class="btn btn-outline" href="https://technizen.com.au/promo" target="_blank" rel="noopener">Browse other templates</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="#home">
+          <span class="brand-mark">☕</span>
+          <span class="brand-name">Hey Maté<small>coffee & good vibes</small></span>
+        </a>
+        <p style="margin-top:17px;max-width:300px">A coffee shop in Babinda, Queensland. Take a moment, enjoy the day and say hello.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <div class="footer-links">
+          <a href="#home">Home</a>
+          <a href="#about">Our Café</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#visit">Find Us</a>
+        </div>
+      </div>
+      <div>
+        <h3>Get in touch</h3>
+        <div class="footer-links">
+          <a href="tel:+61419385942">0419 385 942</a>
+          <span style="color:#cbbeb4;font-size:13px">47 Munro St, Babinda QLD 4861</span>
+          <a href="https://www.facebook.com/p/Hey-Mat%C3%A9-Cafe-61551220772765/" target="_blank" rel="noopener">Facebook ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom" id="7lbpme">
+
+        This sample website was developed by
+        <a href="https://technizen.in/">Technizen Solutions</a>.
+
+        <br><br>
+
+        Want a website like this for your business?
+        Contact Technizen Solutions.
+
+        <br><br>
+
+        © 2026 Technizen Solutions · Sample Website Concept
+
+    </div>
+  </div>
+</footer>
+
+<a class="floating-wa" href="https://wa.me/61342361236" target="_blank" rel="noopener" aria-label="Contact Technizen Solutions on WhatsApp">✆</a>
+
+<div class="popup" id="techPopup">
+  <div class="popup-card">
+    <div class="popup-logo">Technizen <span style="color:var(--orange)">Solutions</span></div>
+    <div class="eyebrow">Website concept preview</div>
+    <h2>Welcome to this sample website.</h2>
+    <p>This website is a sample concept developed by Technizen Solutions. All rights to this sample website design and concept are reserved by Technizen Solutions.</p>
+    <p>Want a professional website for your business? Visit our website or contact our team.</p>
+    <div class="popup-contact">
+      technizen.com.au<br>
+      WhatsApp: +61 3 4236 1236
+    </div>
+    <a class="btn btn-orange" href="https://technizen.com.au/promo" target="_blank" rel="noopener">Explore Website Packages ↗</a>
+    <button class="btn btn-dark" style="width:100%;margin-top:10px;border:0;cursor:pointer" onclick="closePopup()">Continue to Website</button>
+  </div>
+</div>
+
+<script>
+function toggleMenu(){
+  document.getElementById("navLinks").classList.toggle("show");
+}
+function closeMenu(){
+  document.getElementById("navLinks").classList.remove("show");
+}
+function closePopup(){
+  document.getElementById("techPopup").style.display="none";
+}
+document.getElementById("techPopup").addEventListener("click",function(e){
+  if(e.target===this){closePopup();}
+});
+</script>
+
+</body>
+</html>
